@@ -55,8 +55,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CI: false
         with:
-          tagName: local-build
-          releaseName: "en-croissant local build"
+          tagName: chesscom-build
+          releaseName: "en-croissant chesscom annotations"
           releaseBody: "Local build"
           releaseDraft: true
           prerelease: false
