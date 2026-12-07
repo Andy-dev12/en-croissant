@@ -6,12 +6,17 @@ jobs:
   release:
     permissions:
       contents: write
-    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install dependencies
+      - name: Install dependencies (Linux only)
+        if: matrix.os == 'ubuntu-22.04'
         run: |
           sudo apt-get update
           sudo apt-get install -y \
@@ -52,6 +57,6 @@ jobs:
         with:
           tagName: local-build
           releaseName: "en-croissant local build"
-          releaseBody: "Built on Ubuntu 22.04"
+          releaseBody: "Local build"
           releaseDraft: true
           prerelease: false
