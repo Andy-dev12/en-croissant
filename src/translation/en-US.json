@@ -1,5 +1,8 @@
 {
   "translation": {
+    "Annotate.Best": "Best",
+    "Annotate.Excellent": "Excellent",
+    "Annotate.Great": "Great",
     "Annotate.Attack": "Attack",
     "Annotate.BlackAdvantage": "Black has a clear advantage",
     "Annotate.BlackEdge": "Black has a slight advantage",

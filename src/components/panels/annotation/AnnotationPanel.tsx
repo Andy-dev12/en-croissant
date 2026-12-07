@@ -48,7 +48,7 @@ const SymbolButton = memo(function SymbolButton({
 
 const showMoreSymbolsAtom = atom(false);
 
-const BASIC = ["!!", "!", "!?", "?!", "?", "??"] as const;
+const BASIC = ["!!", "!", "★", "✓", "☑", "!?", "?!", "?", "??"] as const;
 const ADVANTAGE = ["+-", "±", "⩲", "=", "∞", "⩱", "∓", "-+"] as const;
 const EXTRA = ["N", "↑↑", "↑", "→", "⇆", "=∞", "⊕", "∆", "□", "⨀", "⊗"] as const;
 

@@ -62,6 +62,21 @@ export default function AnnotationHint({
 // added manually drawn path for Miss (⊗)
 const glyphToSvg: Record<Annotation, ReactNode> = {
   "": <></>,
+  "★": (
+    <>
+      <path fill="#fff" d="M50.00 20.00 L57.94 41.08 L80.43 42.11 L62.84 56.17 L68.81 77.89 L50.00 65.50 L31.19 77.89 L37.16 56.17 L19.57 42.11 L42.06 41.08 Z" />
+    </>
+  ),
+  "✓": (
+    <>
+      <path fill="#fff" d="M22 52 L32 42 L43 53 L68 27 L78 37 L43 73 Z" />
+    </>
+  ),
+  "☑": (
+    <>
+      <path fill="#fff" d="M30 52 L37 45 L45 53 L64 34 L71 41 L45 67 Z" />
+    </>
+  ),
   "!": (
     <>
       <path

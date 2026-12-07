@@ -12,6 +12,9 @@ export function addPieceSymbol(move: string): string {
 export type Annotation =
     | ""
     | "!"
+    | "★"
+    | "✓"
+    | "☑"
     | "!!"
     | "?"
     | "??"
@@ -45,6 +48,9 @@ export const NAG_INFO = new Map<string, Annotation>([
     ["$5", "!?"],
     ["$6", "?!"],
     ["$7", "□"],
+    ["$201", "★"],
+    ["$202", "✓"],
+    ["$203", "☑"],
     ["$9", "⊗"],
     ["$10", "="],
     ["$13", "∞"],
@@ -91,10 +97,31 @@ export const ANNOTATION_INFO: Record<Annotation, AnnotationInfo> = {
     },
     "!": {
         group: "basic",
+        name: "Great",
+        translationKey: "Great",
+        color: "blue",
+        nag: 1,
+    },
+    "★": {
+        group: "basic",
+        name: "Best",
+        translationKey: "Best",
+        color: "green",
+        nag: 201,
+    },
+    "✓": {
+        group: "basic",
+        name: "Excellent",
+        translationKey: "Excellent",
+        color: "teal",
+        nag: 202,
+    },
+    "☑": {
+        group: "basic",
         name: "Good",
         translationKey: "Good",
-        color: "teal",
-        nag: 1,
+        color: "lime",
+        nag: 203,
     },
     "!?": {
         group: "basic",
@@ -191,6 +218,6 @@ export const ANNOTATION_INFO: Record<Annotation, AnnotationInfo> = {
 
 export function isBasicAnnotation(
     annotation: string,
-): annotation is "!" | "!!" | "?" | "??" | "!?" | "?!" {
-    return ["!", "!!", "?", "??", "!?", "?!"].includes(annotation);
+): annotation is "!" | "!!" | "★" | "✓" | "☑" | "?" | "??" | "!?" | "?!" {
+    return ["!", "!!", "★", "✓", "☑", "?", "??", "!?", "?!"].includes(annotation);
 }

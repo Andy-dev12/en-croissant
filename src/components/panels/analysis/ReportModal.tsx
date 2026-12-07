@@ -16,6 +16,7 @@ const reportSettingsAtom = atomWithStorage("report-settings", {
   variations: true,
   goMode: { t: "Time", c: 500 } as Exclude<GoMode, { t: "Infinite" }>,
   engine: "",
+  defaultElo: 1500,
 });
 
 function ReportModal({
@@ -97,6 +98,7 @@ function ReportModal({
         if (analysis.status === "ok") {
           addAnalysis(analysis.data, {
             showVariations: form.values.variations,
+            defaultElo: form.values.defaultElo,
           });
         }
       })
@@ -173,6 +175,15 @@ function ReportModal({
             label={t("Board.Analysis.ShowVariations")}
             description={t("Board.Analysis.ShowVariations.Desc")}
             {...form.getInputProps("variations", { type: "checkbox" })}
+          />
+
+          <NumberInput
+            label="Default Elo"
+            description="Used for Brilliant detection when the game has no player ratings"
+            min={100}
+            max={3500}
+            step={50}
+            {...form.getInputProps("defaultElo")}
           />
 
           <Group justify="right">

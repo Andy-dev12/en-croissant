@@ -12,6 +12,7 @@ import { getPGN } from "@/utils/chess";
 import { parseSanOrUci, positionFromFen } from "@/utils/chessops";
 import { isPrefix } from "@/utils/misc";
 import { getAnnotation } from "@/utils/score";
+import { sacrificePoints } from "@/utils/sacrifice";
 import { playSound } from "@/utils/sound";
 import {
     createNode,
@@ -77,7 +78,7 @@ export interface TreeStoreState extends TreeState {
             novelty: boolean;
             is_sacrifice: boolean;
         }[],
-        options?: { showVariations: boolean },
+        options?: { showVariations: boolean; defaultElo?: number },
     ) => void;
 
     setReportInProgress: (value: boolean) => void;
@@ -697,7 +698,7 @@ function addAnalysis(
         novelty: boolean;
         is_sacrifice: boolean;
     }[],
-    options?: { showVariations: boolean },
+    options?: { showVariations: boolean; defaultElo?: number },
 ) {
     let cur = state.root;
     let i = 0;
@@ -727,6 +728,20 @@ function addAnalysis(
                 prevMoves,
                 analysis[i].is_sacrifice,
                 cur.san || "",
+                i > 0 && parent
+                    ? {
+                          elo:
+                              (color === "white" ? state.headers.white_elo : state.headers.black_elo) ||
+                              options?.defaultElo ||
+                              1500,
+                          sacrificePoints: sacrificePoints(
+                              parent.fen,
+                              cur.fen,
+                              analysis[i].best[0].uciMoves,
+                              color,
+                          ),
+                      }
+                    : undefined,
             );
             if (annotation) {
                 cur.annotations = [...cur.annotations, annotation];
